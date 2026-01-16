@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Para Aida (Yayita) 💗</title>
+  <style>
+    :root{
+      --bg:#07070c;
+      --glass: rgba(255,255,255,.08);
+      --stroke: rgba(255,255,255,.16);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.70);
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --r: 22px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 700px at 15% 10%, rgba(255,105,180,.18), transparent 55%),
+        radial-gradient(900px 600px at 90% 15%, rgba(135,206,250,.16), transparent 60%),
+        radial-gradient(900px 700px at 50% 110%, rgba(186,85,211,.14), transparent 55%),
+        var(--bg);
+      min-height:100svh;
+      overflow-x:hidden;
+    }
+
+    .bg{
+      position:fixed;
+      inset:0;
+      z-index:-2;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.58), rgba(0,0,0,.78)),
+        url("novia.png");
+      background-size: cover;
+      background-position:center;
+      filter: saturate(1.05) contrast(1.02);
+      transform: scale(1.02);
+    }
+    .glow{
+      position:fixed;
+      inset:-60px;
+      z-index:-1;
+      background:
+        radial-gradient(600px 420px at 20% 25%, rgba(255,105,180,.12), transparent 60%),
+        radial-gradient(650px 430px at 80% 25%, rgba(135,206,250,.10), transparent 60%),
+        radial-gradient(700px 520px at 50% 85%, rgba(186,85,211,.10), transparent 62%);
+      pointer-events:none;
+      animation: floaty 10s ease-in-out infinite;
+    }
+    @keyframes floaty{
+      0%,100%{ transform: translateY(0px) }
+      50%{ transform: translateY(10px) }
+    }
+
+    .wrap{
+      width:min(1060px, 92vw);
+      margin: 0 auto;
+      padding: 28px 0 70px;
+    }
+
+    .glass{
+      background: var(--glass);
+      border: 1px solid var(--stroke);
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    header{
+      padding: clamp(18px, 3vw, 28px);
+      display:grid;
+      gap: 12px;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+    header::before{
+      content:"";
+      position:absolute;
+      inset:-1px;
+      background:
+        radial-gradient(600px 200px at 50% 0%, rgba(255,255,255,.12), transparent 60%);
+      pointer-events:none;
+    }
+
+    .title{
+      margin:0;
+      font-size: clamp(30px, 5vw, 52px);
+      letter-spacing:.2px;
+      line-height:1.05;
+      text-shadow: 0 12px 36px rgba(0,0,0,.45);
+    }
+    .subtitle{
+      margin:0;
+      color: var(--muted);
+      font-size: clamp(14px, 2.1vw, 18px);
+      line-height:1.5;
+    }
+
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      justify-content:center;
+      margin-top: 6px;
+    }
+    .chip{
+      padding: 8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.18);
+      color: rgba(255,255,255,.88);
+      font-size: 13px;
+      user-select:none;
+    }
+
+    .grid{
+      margin-top: 18px;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 18px;
+    }
+    @media (max-width: 920px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .card{ padding: 18px; }
+    .card h2{
+      margin:0 0 10px;
+      font-size: 20px;
+      letter-spacing:.2px;
+    }
+    .card p{
+      margin:0 0 10px;
+      color: var(--muted);
+      line-height:1.65;
+    }
+
+    .profile{
+      display:grid;
+      grid-template-columns: 120px 1fr;
+      gap: 14px;
+      align-items:center;
+    }
+    .avatar{
+      width:120px;
+      aspect-ratio:1/1;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: url("novia.png") center/cover no-repeat;
+      box-shadow: 0 14px 40px rgba(0,0,0,.45);
+      position:relative;
+      overflow:hidden;
+    }
+    .avatar::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: radial-gradient(280px 220px at 30% 20%, rgba(255,255,255,.14), transparent 60%);
+      pointer-events:none;
+    }
+
+    .divider{
+      height:1px;
+      background: rgba(255,255,255,.14);
+      margin: 12px 0;
+      border-radius:999px;
+    }
+
+    .meter{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .stat{
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.16);
+      border-radius: 16px;
+      padding: 10px;
+      text-align:center;
+    }
+    .stat .num{
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing:.3px;
+    }
+    .stat .lbl{
+      font-size: 12px;
+      color: rgba(255,255,255,.70);
+      margin-top: 2px;
+    }
+
+    .lyrics{
+      border-radius: 16px;
+      border: 1px dashed rgba(255,255,255,.22);
+      padding: 14px;
+      background: rgba(0,0,0,.18);
+      color: rgba(255,255,255,.86);
+    }
+    textarea{
+      width:100%;
+      min-height: 150px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.22);
+      color: rgba(255,255,255,.9);
+      padding: 12px;
+      resize: vertical;
+      outline: none;
+    }
+
+    .actions{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    button{
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.22);
+      color: rgba(255,255,255,.9);
+      padding: 10px 12px;
+      border-radius: 14px;
+      cursor:pointer;
+      transition: transform .08s ease;
+    }
+    button:hover{ transform: translateY(-1px); }
+    button:active{ transform: translateY(0px); }
+
+    footer{
+      margin-top: 18px;
+      text-align:center;
+      color: rgba(255,255,255,.62);
+      font-size: 13px;
+    }
+
+    .hearts{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:5;
+      overflow:hidden;
+    }
+    .heart{
+      position:absolute;
+      bottom:-20px;
+      font-size: 18px;
+      opacity:0;
+      animation: rise 7.5s linear infinite;
+      filter: drop-shadow(0 8px 18px rgba(0,0,0,.35));
+    }
+    @keyframes rise{
+      0%{ transform: translateY(0) translateX(0) scale(.9); opacity:0; }
+      10%{ opacity:.85; }
+      100%{ transform: translateY(-110vh) translateX(40px) scale(1.15); opacity:0; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg"></div>
+  <div class="glow"></div>
+  <div class="hearts" aria-hidden="true" id="hearts"></div>
+
+  <div class="wrap">
+    <header class="glass">
+      <h1 class="title">Aida (Yayita) 💗</h1>
+      <p class="subtitle">Si pudiera guardar un instante para siempre, sería cualquiera en el que estás tú.</p>
+      <div class="chips">
+        <div class="chip">✨ Mi lugar seguro</div>
+        <div class="chip">🌙 Mi paz</div>
+        <div class="chip">🫶 Mi persona favorita</div>
+        <div class="chip">💞 Siempre tú</div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <article class="glass card">
+        <h2>Un pedacito de lo que siento</h2>
+
+        <div class="profile">
+          <div class="avatar" aria-label="Foto de Aida"></div>
+          <div class="big">
+            <p style="margin:0 0 8px;">
+              <strong>Yayita</strong>, gracias por existir. Me encanta tu manera de ser, tus ojitos,
+              y cómo haces que todo se sienta más bonito. <strong>Te elijo</strong> hoy y siempre.
+            </p>
+            <p style="margin:0;">
+              Prometo cuidarte, hacerte reír, y seguir enamorándome de ti en lo pequeño. 💗
+            </p>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <p style="margin:0 0 10px;">Tiempo desde que somos novios (22 de diciembre):</p>
+        <div class="meter">
+          <div class="stat"><div class="num" id="days">—</div><div class="lbl">días</div></div>
+          <div class="stat"><div class="num" id="hours">—</div><div class="lbl">horas</div></div>
+          <div class="stat"><div class="num" id="mins">—</div><div class="lbl">minutos</div></div>
+        </div>
+
+        <div class="actions">
+          <button id="confettiBtn" type="button">💗 Lluvia de amor</button>
+          <button id="copyBtn" type="button">📋 Copiar dedicatoria</button>
+        </div>
+      </article>
+
+      <aside class="glass card">
+        <h2>Nuestra canción</h2>
+
+        <div class="lyrics">
+          <p style="margin:0 0 10px;"><strong>Arctic Monkeys — “I Wanna Be Yours”</strong></p>
+
+          <div style="border-radius:14px; overflow:hidden; border:1px solid rgba(255,255,255,.12);">
+            <iframe
+              style="border:0; width:100%; height:152px;"
+              src="https://open.spotify.com/embed/track/5XeFesFbtLpXzIVDNQP22n"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"></iframe>
+          </div>
+
+          <div style="margin-top:10px;">
+            <textarea id="textArea" readonly>
+Aida (Yayita),
+
+desde el 22 de diciembre tengo la suerte de llamarte mi novia.
+Hoy, 16 de enero, me doy cuenta de que estar contigo es de lo más bonito que me ha pasado.
+
+Gracias por elegirme.
+Yo te elijo todos los días. 💗
+            </textarea>
+          </div>
+
+          <div class="small" style="margin-top:10px; color: rgba(255,255,255,.68); font-size:13px;">
+            Mini-extracto opcional: <em>“I wanna be your…”</em>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <footer>Hecho con cariño para Aida (Yayita). 💗</footer>
+  </div>
+
+  <script>
+    // Fecha real: 22 de diciembre (ajusta el anio si aplica)
+    const startDate = new Date("2025-12-22T00:00:00");
+
+    function pad(n){ return String(n).padStart(2,"0"); }
+    function updateCounter(){
+      const now = new Date();
+      let diff = now - startDate;
+      if(diff < 0) diff = 0;
+
+      const mins = Math.floor(diff / 60000);
+      const hours = Math.floor(mins / 60);
+      const days = Math.floor(hours / 24);
+
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = pad(hours % 24);
+      document.getElementById("mins").textContent = pad(mins % 60);
+    }
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    // Corazoncitos flotando
+    const hearts = document.getElementById("hearts");
+    const heartChars = ["💗","💖","💞","💕","💘"];
+    function spawnHeart(){
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+      h.style.left = Math.floor(Math.random()*100) + "vw";
+      h.style.animationDuration = (6 + Math.random()*4) + "s";
+      h.style.fontSize = (14 + Math.random()*18) + "px";
+      hearts.appendChild(h);
+      setTimeout(()=> h.remove(), 9000);
+    }
+    setInterval(spawnHeart, 450);
+
+    // Boton: mas corazones por un ratito
+    document.getElementById("confettiBtn").addEventListener("click", ()=>{
+      let n = 0;
+      const burst = setInterval(()=>{
+        for(let i=0;i<6;i++) spawnHeart();
+        n++;
+        if(n>10) clearInterval(burst);
+      }, 120);
+    });
+
+    // Copiar dedicatoria (arreglado)
+    document.getElementById("copyBtn").addEventListener("click", async ()=>{
+      const text = `Aida (Yayita),
+desde el 22 de diciembre tengo la suerte de llamarte mi novia.
+Hoy, 16 de enero, me doy cuenta de que estar contigo es de lo mas bonito que me ha pasado.
+Gracias por elegirme. Yo te elijo todos los dias. 💗`;
+
+      try{
+        await navigator.clipboard.writeText(text);
+        alert("Dedicatoria copiada 💗");
+      }catch(e){
+        alert("No se pudo copiar. Copia manualmente:\n\n" + text);
+      }
+    });
+  </script>
+</body>
+</html>
